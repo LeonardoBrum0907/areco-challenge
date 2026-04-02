@@ -17,6 +17,9 @@ type NewProductFormProps = {
   fieldErrors: NewProductFormFieldErrors
   globalError: string | null
   isSubmitting: boolean
+  submitLabel?: string
+  submittingLabel?: string
+  stockLabel?: string
   onChange: (field: keyof NewProductFormValues, value: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onCancel: () => void
@@ -37,6 +40,9 @@ export function NewProductForm({
   fieldErrors,
   globalError,
   isSubmitting,
+  submitLabel = 'Criar produto',
+  submittingLabel = 'Salvando...',
+  stockLabel = 'Estoque inicial',
   onChange,
   onSubmit,
   onCancel,
@@ -120,7 +126,7 @@ export function NewProductForm({
         </label>
 
         <label className="text-sm font-medium text-[#191c1e]">
-          Estoque inicial
+          {stockLabel}
           <input
             type="number"
             min="0"
@@ -156,7 +162,7 @@ export function NewProductForm({
           disabled={isSubmitting}
           className="rounded-lg bg-linear-to-br from-[#2563eb] to-[#004ac6] px-5 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {isSubmitting ? 'Salvando...' : 'Criar produto'}
+          {isSubmitting ? submittingLabel : submitLabel}
         </button>
       </div>
     </form>

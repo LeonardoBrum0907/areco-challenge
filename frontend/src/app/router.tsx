@@ -3,6 +3,7 @@ import { AppLayout } from '../layouts/app-layout'
 import { ProductsPage } from '../pages/products/products-page'
 import { ProductDetailsPage } from '../pages/products/product-details-page'
 import { NewProductPage } from '../pages/products/new-product-page'
+import { EditProductPage } from '../pages/products/edit-product-page'
 
 export const router = createBrowserRouter([
   {
@@ -11,6 +12,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <ProductsPage /> },
       { path: 'products/new', element: <NewProductPage /> },
+      { path: 'products/:id/edit', element: <EditProductPage /> },
       { path: 'products/:id', element: <ProductDetailsPage /> },
     ],
   },

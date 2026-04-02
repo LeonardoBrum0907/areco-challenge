@@ -101,6 +101,7 @@ export function ProductsPage() {
           metadata={metadata}
           page={page}
           onPageChange={handlePageChange}
+          onEdit={(product) => navigate(`/products/${product.id}/edit`)}
           onDelete={handleDeleteClick}
         />
       )}

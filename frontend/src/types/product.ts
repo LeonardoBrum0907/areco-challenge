@@ -28,3 +28,5 @@ export type CreateProductRequest = {
   price: number
   stock: number
 }
+
+export type UpdateProductRequest = Partial<CreateProductRequest>
