@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 public class ExceptionHandlingMiddleware {
@@ -33,7 +34,7 @@ public class ExceptionHandlingMiddleware {
       }
 
       if (exception is DbUpdateException { InnerException: PostgresException pgEx} && pgEx.SqlState == "23505") { 
-         _logger.LogWarning(pgEx, "Unique constraint violation: {Message}");
+         _logger.LogWarning(pgEx, "Unique constraint violation: {Detail}", pgEx.MessageText);
          context.Response.StatusCode = 409;
          await WriteJsonResponse(context, new {
             requestId,
