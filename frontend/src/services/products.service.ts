@@ -7,3 +7,7 @@ export async function listProducts(page = 1, limit = 25) {
   })
   return data
 }
+
+export async function deleteProduct(productId: number) {
+  await http.delete(`/products/${productId}`)
+}
