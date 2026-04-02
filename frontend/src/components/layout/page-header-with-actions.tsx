@@ -53,8 +53,9 @@ export function PageHeaderWithActions({
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         <button
           type="button"
+          disabled
           onClick={onExport}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#c3c6d7]/10 bg-white px-4 py-2.5 text-sm font-semibold leading-[1.4285714285714286] text-[#434655] shadow-[0_1px_3.5px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f7f9fb]"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#c3c6d7]/10 bg-white px-4 py-2.5 text-sm font-semibold leading-[1.4285714285714286] text-[#434655] shadow-[0_1px_3.5px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f7f9fb] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Download className="h-[9.33px] w-[9.33px]" strokeWidth={2} aria-hidden="true" />
           {exportLabel}
