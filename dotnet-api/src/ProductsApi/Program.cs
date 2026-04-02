@@ -24,5 +24,6 @@ _ = app.Services.GetRequiredService<IOptions<DatabaseSettings>>().Value;
 
 app.MapGet("/health", () => Results.Ok(new { message = "OK" }));
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.Run();
 
