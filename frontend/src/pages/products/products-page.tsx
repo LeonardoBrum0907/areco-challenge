@@ -1,22 +1,34 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { PageHeaderWithActions } from '../../components/layout/page-header-with-actions'
 import { ProductsTable } from '../../components/products/products-table'
 import { StatsOverviewEditorialCards } from '../../components/products/stats-overview-editorial-cards'
 import { useProducts } from '../../hooks/products/use-products'
-import { useProductsOverview } from '../../hooks/products/use-products-overview'
+import { LOW_STOCK_THRESHOLD } from '../../constants/inventory'
 import type { Metadata } from '../../types/product'
 
-const DEFAULT_METADATA: Metadata = { total: 0, page: 1, limit: 25, totalPages: 1 }
+const PRODUCTS_PER_PAGE = 10
+const DEFAULT_METADATA: Metadata = { total: 0, page: 1, limit: PRODUCTS_PER_PAGE, totalPages: 1 }
 const EMPTY_OVERVIEW = { totalSkus: 0, lowStockCount: 0, inventoryValue: 0 }
 
 export function ProductsPage() {
   const [page, setPage] = useState(1)
 
-  const { data, isLoading, isError } = useProducts(page)
+  const { data, isLoading, isError } = useProducts(page, PRODUCTS_PER_PAGE)
   const products = data?.items ?? []
   const metadata = data?.metadata ?? DEFAULT_METADATA
 
-  const { data: overviewStats, isLoading: overviewLoading } = useProductsOverview(metadata.total)
+  const overviewStats = useMemo(() => {
+    if (isError) return EMPTY_OVERVIEW
+
+    const lowStockCount = products.filter((p) => p.stock < LOW_STOCK_THRESHOLD).length
+    const inventoryValue = products.reduce((sum, p) => sum + p.price * p.stock, 0)
+
+    return {
+      totalSkus: metadata.total,
+      lowStockCount,
+      inventoryValue,
+    }
+  }, [isError, products, metadata.total])
 
   function handlePageChange(newPage: number) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -34,8 +46,8 @@ export function ProductsPage() {
 
       {!isError && (
         <StatsOverviewEditorialCards
-          stats={overviewStats ?? EMPTY_OVERVIEW}
-          isLoading={isLoading || overviewLoading || overviewStats === null}
+          stats={overviewStats}
+          isLoading={isLoading}
         />
       )}
 
