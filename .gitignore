@@ -4,7 +4,6 @@
 /build
 /docs
 /.cursor
-/frontend
 **/bin/
 **/obj/
 **/.env
