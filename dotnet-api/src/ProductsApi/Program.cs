@@ -37,8 +37,8 @@ builder.Services.AddCors(options => {
       policy.AllowAnyOrigin()
          .AllowAnyHeader()
          .AllowAnyMethod();
-   })
-})
+   });
+});
 
 builder.Services.AddScoped<IProductsRepository, ProductsRepository>();
 builder.Services.AddScoped<IProductsService, ProductsService>();
@@ -49,29 +49,32 @@ var app = builder.Build();
 
 app.UseCors();
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
 app.Use(async (context, next) => {
    var incomingRequestId = context.Request.Headers["x-request-id"].FirstOrDefault();
    var requestId = incomingRequestId ?? Guid.NewGuid().ToString();
    context.TraceIdentifier = requestId;
    context.Response.Headers["x-request-id"] = requestId;
    await next();
-})
+});
+
+app.UseSerilogRequestLogging(options => {
+   options.EnrichDiagnosticContext = (diagnosticContext, httpContext) => {
+      diagnosticContext.Set("RequestId", httpContext.TraceIdentifier);
+   };
+});
+
+_ = app.Services.GetRequiredService<IOptions<DatabaseSettings>>().Value;
+
+app.MapControllers();
+
+app.MapGet("/health", () => Results.Ok(new { message = "OK" }));
 
 app.MapFallback((HttpContext context) => {
    context.Response.StatusCode = 404;
    return Results.Json(new { message = "Route not found", requestId = context.TraceIdentifier, path = context.Request.Path.ToString() });
 });
 
-app.UseSerilogRequestLogging(options => {
-   options.EnrichDiagnosticContext = (diagnosticContext, httpContext) => {
-      diagnosticContext.Set("RequestId", httpContext.TraceIdentifier);
-   }
-});
-
-_ = app.Services.GetRequiredService<IOptions<DatabaseSettings>>().Value;
-
-app.MapGet("/health", () => Results.Ok(new { message = "OK" }));
-
-app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.Run();
 
