@@ -3,8 +3,22 @@ using Microsoft.Extensions.Options;
 using ProductsApi.Configuration;
 using FluentValidation;
 using FluentValidation.AspNetCore;
+using Serilog;
+
+Log.Logger = new LoggerConfiguration()
+   .MinimumLevel.Debug()
+   .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
+   .Enrich.FromLogContext()
+   .Enrich.WithProperty("service", "products-api")
+   .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}")
+   .Filter.ByExcluding(e =>
+      e.Properties.ContainsKey("RequestPath") &&
+      e.Properties["RequestPath"].ToString().Contains("/health"))
+   .CreateLogger();
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog();
 
 builder.Services.AddOptions<DatabaseSettings>()
    .BindConfiguration(DatabaseSettings.SectionName)
@@ -19,6 +33,20 @@ builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
 
 var app = builder.Build();
+
+app.Use(async (context, next) => {
+   var incomingRequestId = context.Request.Headers["x-request-id"].FirstOrDefault();
+   var requestId = incomingRequestId ?? Guid.NewGuid().ToString();
+   context.TraceIdentifier = requestId;
+   context.Response.Headers["x-request-id"] = requestId;
+   await next();
+})
+
+app.UseSerilogRequestLogging(options => {
+   options.EnrichDiagnosticContext = (diagnosticContext, httpContext) => {
+      diagnosticContext.Set("RequestId", httpContext.TraceIdentifier);
+   }
+});
 
 _ = app.Services.GetRequiredService<IOptions<DatabaseSettings>>().Value;
 
