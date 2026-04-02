@@ -1,63 +1,91 @@
 import { useEffect, useState } from 'react'
-import { ProductCard } from '../../components/products/product-card'
+import { ProductsTable } from '../../components/products/products-table'
 import { listProducts } from '../../services/products.service'
-import type { Product } from '../../types/product'
+import type { Metadata, Product } from '../../types/product'
+
+const DEFAULT_METADATA: Metadata = { total: 0, page: 1, limit: 25, totalPages: 1 }
 
 export function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([])
+  const [metadata, setMetadata] = useState<Metadata>(DEFAULT_METADATA)
+  const [page, setPage] = useState(1)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   useEffect(() => {
+    let cancelled = false
+
     async function loadProducts() {
+      setIsLoading(true)
+      setErrorMessage(null)
+
       try {
-        const data = await listProducts()
-        setProducts(data.items)
+        const data = await listProducts(page)
+        if (!cancelled) {
+          setProducts(data.items)
+          setMetadata(data.metadata)
+        }
       } catch {
-        setErrorMessage(
-          'Nao foi possivel carregar os produtos. Verifique se a API esta online.'
-        )
+        if (!cancelled) {
+          setErrorMessage(
+            'Não foi possível carregar os produtos. Verifique se a API está online.',
+          )
+        }
       } finally {
-        setIsLoading(false)
+        if (!cancelled) setIsLoading(false)
       }
     }
 
     void loadProducts()
-  }, [])
+
+    return () => {
+      cancelled = true
+    }
+  }, [page])
+
+  function handlePageChange(newPage: number) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setPage(newPage)
+  }
 
   return (
     <section className="space-y-6">
-      <header className="space-y-2">
+      <header className="space-y-1">
         <h2 className="text-2xl font-bold text-slate-900">Produtos</h2>
         <p className="text-sm text-slate-600">
-          Lista carregada da API Node do desafio.
+          Gerencie seus ativos físicos e inventário digital em todos os canais.
         </p>
       </header>
 
       {isLoading && (
-        <p className="rounded-lg border border-slate-200 bg-white p-4 text-slate-700">
-          Carregando produtos...
-        </p>
+        <div className="overflow-hidden rounded-xl border border-[#c3c6d7]/5 bg-white shadow-[0_1px_3.5px_rgba(0,0,0,0.05)]">
+          <div className="flex flex-col gap-3 px-6 py-12">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="flex items-center gap-4">
+                <div className="h-12 w-12 shrink-0 animate-pulse rounded-lg bg-[#f2f4f6]" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-3.5 w-2/5 animate-pulse rounded bg-[#f2f4f6]" />
+                  <div className="h-3 w-1/4 animate-pulse rounded bg-[#f2f4f6]" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
-      {errorMessage && (
-        <p className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+      {!isLoading && errorMessage && (
+        <p className="rounded-xl border border-red-200 bg-red-50 px-6 py-4 text-sm text-red-700">
           {errorMessage}
         </p>
       )}
 
       {!isLoading && !errorMessage && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-
-          {products.length === 0 && (
-            <p className="rounded-lg border border-slate-200 bg-white p-4 text-slate-700 sm:col-span-2 lg:col-span-3">
-              Nenhum produto encontrado.
-            </p>
-          )}
-        </div>
+        <ProductsTable
+          products={products}
+          metadata={metadata}
+          page={page}
+          onPageChange={handlePageChange}
+        />
       )}
     </section>
   )
