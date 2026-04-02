@@ -36,8 +36,8 @@ services:
   # POSTGRES_HOST=localhost no .env serve para dotnet run na máquina; no container "localhost" não é o Postgres.
   dotnet-api:
     build:
-      context: ./src/ProductsApi
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ./src/ProductsApi.Api/Dockerfile
     container_name: products-api
     restart: unless-stopped
     ports:
