@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { PageHeaderWithActions } from '../../components/layout/page-header-with-actions'
 import { ProductDeleteConfirmationModal } from '../../components/products/product-delete-confirmation-modal'
 import { ProductsLoadingSkeleton } from '../../components/products/products-loading-skeleton'
@@ -15,6 +16,7 @@ const DEFAULT_METADATA: Metadata = { total: 0, page: 1, limit: PRODUCTS_PER_PAGE
 const EMPTY_OVERVIEW = { totalSkus: 0, lowStockCount: 0, inventoryValue: 0 }
 
 export function ProductsPage() {
+  const navigate = useNavigate()
   const [page, setPage] = useState(1)
   const [productToDelete, setProductToDelete] = useState<Product | null>(null)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -75,6 +77,7 @@ export function ProductsPage() {
         breadcrumbCurrent="Inventário"
         title="Listagem de produtos"
         description="Gerencie seus ativos físicos e inventário digital em todos os canais."
+        onPrimaryAction={() => navigate('/products/new')}
       />
 
       {!isError && (
