@@ -122,7 +122,7 @@ export function EditProductPage() {
         queryClient.invalidateQueries({ queryKey: ['products', 'overview'] }),
         queryClient.invalidateQueries({ queryKey: ['products', 'detail', productId] }),
       ])
-      navigate('/')
+      navigate('/products')
     },
     onError: (error) => {
       if (!isAxiosError(error) || !error.response) {
@@ -191,7 +191,7 @@ export function EditProductPage() {
   }
 
   function handleCancel() {
-    navigate('/')
+    navigate('/products')
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {

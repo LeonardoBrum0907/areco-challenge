@@ -6,6 +6,8 @@ export type Product = {
   description: string
   stock: number
   category?: string
+  createdAt?: string
+  updatedAt?: string
 }
 
 export type Metadata = {

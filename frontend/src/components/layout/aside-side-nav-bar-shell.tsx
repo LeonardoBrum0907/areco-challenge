@@ -12,11 +12,17 @@ function navItemClass(isActive: boolean) {
 
 function useCatalogNavActive() {
   const { pathname } = useLocation()
-  return pathname === '/' || /^\/products\/[^/]+$/.test(pathname)
+  return pathname === '/products' || pathname.startsWith('/products/')
+}
+
+function useDashboardNavActive() {
+  const { pathname } = useLocation()
+  return pathname === '/'
 }
 
 export const AsideSideNavBarShell = memo(function AsideSideNavBarShell() {
   const catalogActive = useCatalogNavActive()
+  const dashboardActive = useDashboardNavActive()
 
   return (
     <aside
@@ -30,7 +36,19 @@ export const AsideSideNavBarShell = memo(function AsideSideNavBarShell() {
       </div>
 
       <nav className="flex flex-1 flex-col gap-1 px-4" aria-label="Seções">
-        <NavLink to="/" className={() => navItemClass(catalogActive)} aria-current={catalogActive ? 'page' : undefined}>
+        <NavLink
+          to="/"
+          end
+          className={() => navItemClass(dashboardActive)}
+          aria-current={dashboardActive ? 'page' : undefined}
+        >
+          Dashboard
+        </NavLink>
+        <NavLink
+          to="/products"
+          className={() => navItemClass(catalogActive)}
+          aria-current={catalogActive ? 'page' : undefined}
+        >
           Produtos
         </NavLink>
       </nav>
