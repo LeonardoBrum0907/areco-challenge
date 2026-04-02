@@ -40,6 +40,11 @@ builder.Services.AddCors(options => {
    })
 })
 
+builder.Services.AddScoped<IProductsRepository, ProductsRepository>();
+builder.Services.AddScoped<IProductsService, ProductsService>();
+
+builder.Services.AddControllers();
+
 var app = builder.Build();
 
 app.UseCors();
