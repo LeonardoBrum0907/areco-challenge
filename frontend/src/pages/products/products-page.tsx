@@ -1,111 +1,22 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { PageHeaderWithActions } from '../../components/layout/page-header-with-actions'
 import { ProductsTable } from '../../components/products/products-table'
-import {
-  StatsOverviewEditorialCards,
-  type EditorialStatsOverview,
-} from '../../components/products/stats-overview-editorial-cards'
-import { LOW_STOCK_THRESHOLD } from '../../constants/inventory'
-import { listProducts } from '../../services/products.service'
-import type { Metadata, Product } from '../../types/product'
+import { StatsOverviewEditorialCards } from '../../components/products/stats-overview-editorial-cards'
+import { useProducts } from '../../hooks/products/use-products'
+import { useProductsOverview } from '../../hooks/products/use-products-overview'
+import type { Metadata } from '../../types/product'
 
 const DEFAULT_METADATA: Metadata = { total: 0, page: 1, limit: 25, totalPages: 1 }
-
-const EMPTY_OVERVIEW: EditorialStatsOverview = {
-  totalSkus: 0,
-  lowStockCount: 0,
-  inventoryValue: 0,
-}
+const EMPTY_OVERVIEW = { totalSkus: 0, lowStockCount: 0, inventoryValue: 0 }
 
 export function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>([])
-  const [metadata, setMetadata] = useState<Metadata>(DEFAULT_METADATA)
   const [page, setPage] = useState(1)
-  const [isLoading, setIsLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  const [overviewStats, setOverviewStats] = useState<EditorialStatsOverview | null>(null)
-  const [overviewLoading, setOverviewLoading] = useState(false)
-  const lastOverviewForTotalRef = useRef<number | null>(null)
+  const { data, isLoading, isError } = useProducts(page)
+  const products = data?.items ?? []
+  const metadata = data?.metadata ?? DEFAULT_METADATA
 
-  useEffect(() => {
-    let cancelled = false
-
-    async function loadProducts() {
-      setIsLoading(true)
-      setErrorMessage(null)
-
-      try {
-        const data = await listProducts(page)
-        if (!cancelled) {
-          setProducts(data.items)
-          setMetadata(data.metadata)
-        }
-      } catch {
-        if (!cancelled) {
-          setErrorMessage(
-            'Não foi possível carregar os produtos. Verifique se a API está online.',
-          )
-        }
-      } finally {
-        if (!cancelled) setIsLoading(false)
-      }
-    }
-
-    void loadProducts()
-
-    return () => {
-      cancelled = true
-    }
-  }, [page])
-
-  useEffect(() => {
-    if (errorMessage || isLoading) return
-    if (lastOverviewForTotalRef.current === metadata.total) return
-
-    let cancelled = false
-
-    async function loadOverview() {
-      if (metadata.total === 0) {
-        if (!cancelled) {
-          setOverviewStats(EMPTY_OVERVIEW)
-          lastOverviewForTotalRef.current = metadata.total
-        }
-        return
-      }
-
-      setOverviewLoading(true)
-      try {
-        const { items } = await listProducts(1, metadata.total)
-        if (cancelled) return
-        const lowStockCount = items.filter((p) => p.stock < LOW_STOCK_THRESHOLD).length
-        const inventoryValue = items.reduce(
-          (sum, p) => sum + p.price * p.stock,
-          0,
-        )
-        setOverviewStats({
-          totalSkus: metadata.total,
-          lowStockCount,
-          inventoryValue,
-        })
-      } catch {
-        if (!cancelled) {
-          setOverviewStats(EMPTY_OVERVIEW)
-        }
-      } finally {
-        if (!cancelled) {
-          setOverviewLoading(false)
-          lastOverviewForTotalRef.current = metadata.total
-        }
-      }
-    }
-
-    void loadOverview()
-
-    return () => {
-      cancelled = true
-    }
-  }, [metadata.total, isLoading, errorMessage])
+  const { data: overviewStats, isLoading: overviewLoading } = useProductsOverview(metadata.total)
 
   function handlePageChange(newPage: number) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -121,7 +32,7 @@ export function ProductsPage() {
         description="Gerencie seus ativos físicos e inventário digital em todos os canais."
       />
 
-      {!errorMessage && (
+      {!isError && (
         <StatsOverviewEditorialCards
           stats={overviewStats ?? EMPTY_OVERVIEW}
           isLoading={isLoading || overviewLoading || overviewStats === null}
@@ -144,13 +55,13 @@ export function ProductsPage() {
         </div>
       )}
 
-      {!isLoading && errorMessage && (
+      {!isLoading && isError && (
         <p className="rounded-xl border border-red-200 bg-red-50 px-6 py-4 text-sm text-red-700">
-          {errorMessage}
+          Não foi possível carregar os produtos. Verifique se a API está online.
         </p>
       )}
 
-      {!isLoading && !errorMessage && (
+      {!isLoading && !isError && (
         <ProductsTable
           products={products}
           metadata={metadata}
