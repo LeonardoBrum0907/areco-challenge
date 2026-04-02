@@ -4,3 +4,6 @@
 /build
 /docs
 /.cursor
+/frontend
+**/bin/
+**/obj/
