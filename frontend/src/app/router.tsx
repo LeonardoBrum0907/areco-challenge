@@ -7,11 +7,9 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppLayout />,
-    children: [{ index: true, element: <ProductsPage /> }],
-  },
-  {
-    path: '/products/:id',
-    element: <AppLayout />,
-    children: [{ index: true, element: <ProductDetailsPage /> }],
+    children: [
+      { index: true, element: <ProductsPage /> },
+      { path: 'products/:id', element: <ProductDetailsPage /> },
+    ],
   },
 ])
