@@ -19,3 +19,12 @@ export type ProductResponse = {
   items: Product[]
   metadata: Metadata
 }
+
+export type CreateProductRequest = {
+  name: string
+  sku: string
+  category: string
+  description: string
+  price: number
+  stock: number
+}
