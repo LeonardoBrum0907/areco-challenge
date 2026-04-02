@@ -32,7 +32,17 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
 
+builder.Services.AddCors(options => {
+   options.AddDefaultPolicy(policy => {
+      policy.AllowAnyOrigin()
+         .AllowAnyHeader()
+         .AllowAnyMethod();
+   })
+})
+
 var app = builder.Build();
+
+app.UseCors();
 
 app.Use(async (context, next) => {
    var incomingRequestId = context.Request.Headers["x-request-id"].FirstOrDefault();
@@ -41,6 +51,11 @@ app.Use(async (context, next) => {
    context.Response.Headers["x-request-id"] = requestId;
    await next();
 })
+
+app.MapFallback((HttpContext context) => {
+   context.Response.StatusCode = 404;
+   return Results.Json(new { message = "Route not found", requestId = context.TraceIdentifier, path = context.Request.Path.ToString() });
+});
 
 app.UseSerilogRequestLogging(options => {
    options.EnrichDiagnosticContext = (diagnosticContext, httpContext) => {
