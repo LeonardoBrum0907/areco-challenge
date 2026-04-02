@@ -4,12 +4,13 @@ using System.Text;
 public class ProductsService : IProductsService {
    private readonly IProductsRepository _repository;
 
+   // Chaves devem coincidir com NormalizeCategory (sempre minúsculas).
    private static readonly Dictionary<string, decimal> CategoryMinimumPrice = new() {
-      { "Electronics", 100 },
-      { "Clothing", 50 },
-      { "Books", 20 },
-      { "Toys", 10 },
-      { "Other", 0 }
+      { "electronics", 100 },
+      { "clothing", 50 },
+      { "books", 20 },
+      { "toys", 10 },
+      { "other", 0 }
    };
 
    public ProductsService(IProductsRepository repository) {
@@ -96,7 +97,7 @@ public class ProductsService : IProductsService {
       return new PaginatedResponse<ProductResponse>(
          items.Select(ToResponse).ToList(),
          new PaginationMetadata(total, page, limit, totalPages)
-      )
+      );
    }
 
    public async Task<ProductResponse> GetByIdAsync(int id) {
@@ -105,8 +106,15 @@ public class ProductsService : IProductsService {
       return ToResponse(product);
    }
 
-   public async Task<ProductResponse> DeleteAsync(int id) {
-      var deleted = await _repository.DeleteAsync(id);
+   public async Task<ProductResponse> GetBySkuAsync(string sku) {
+      var normalizedSku = NormalizeSku(sku);
+      var product = await _repository.FindBySkuAsync(normalizedSku)
+         ?? throw new AppException(404, "Product not found");
+      return ToResponse(product);
+   }
+
+   public async Task DeleteAsync(int id) {
+      var deleted = await _repository.RemoveAsync(id);
       if (!deleted)
          throw new AppException(404, "Product not found");
    }
@@ -121,5 +129,5 @@ public class ProductsService : IProductsService {
       p.Stock,
       p.CreatedAt,
       p.UpdatedAt
-   )
+   );
 }
