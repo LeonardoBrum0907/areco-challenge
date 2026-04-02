@@ -1,9 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { PageHeaderWithActions } from '../../components/layout/page-header-with-actions'
 import { ProductsTable } from '../../components/products/products-table'
+import {
+  StatsOverviewEditorialCards,
+  type EditorialStatsOverview,
+} from '../../components/products/stats-overview-editorial-cards'
+import { LOW_STOCK_THRESHOLD } from '../../constants/inventory'
 import { listProducts } from '../../services/products.service'
 import type { Metadata, Product } from '../../types/product'
 
 const DEFAULT_METADATA: Metadata = { total: 0, page: 1, limit: 25, totalPages: 1 }
+
+const EMPTY_OVERVIEW: EditorialStatsOverview = {
+  totalSkus: 0,
+  lowStockCount: 0,
+  inventoryValue: 0,
+}
 
 export function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([])
@@ -11,6 +23,10 @@ export function ProductsPage() {
   const [page, setPage] = useState(1)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  const [overviewStats, setOverviewStats] = useState<EditorialStatsOverview | null>(null)
+  const [overviewLoading, setOverviewLoading] = useState(false)
+  const lastOverviewForTotalRef = useRef<number | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -43,6 +59,54 @@ export function ProductsPage() {
     }
   }, [page])
 
+  useEffect(() => {
+    if (errorMessage || isLoading) return
+    if (lastOverviewForTotalRef.current === metadata.total) return
+
+    let cancelled = false
+
+    async function loadOverview() {
+      if (metadata.total === 0) {
+        if (!cancelled) {
+          setOverviewStats(EMPTY_OVERVIEW)
+          lastOverviewForTotalRef.current = metadata.total
+        }
+        return
+      }
+
+      setOverviewLoading(true)
+      try {
+        const { items } = await listProducts(1, metadata.total)
+        if (cancelled) return
+        const lowStockCount = items.filter((p) => p.stock < LOW_STOCK_THRESHOLD).length
+        const inventoryValue = items.reduce(
+          (sum, p) => sum + p.price * p.stock,
+          0,
+        )
+        setOverviewStats({
+          totalSkus: metadata.total,
+          lowStockCount,
+          inventoryValue,
+        })
+      } catch {
+        if (!cancelled) {
+          setOverviewStats(EMPTY_OVERVIEW)
+        }
+      } finally {
+        if (!cancelled) {
+          setOverviewLoading(false)
+          lastOverviewForTotalRef.current = metadata.total
+        }
+      }
+    }
+
+    void loadOverview()
+
+    return () => {
+      cancelled = true
+    }
+  }, [metadata.total, isLoading, errorMessage])
+
   function handlePageChange(newPage: number) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     setPage(newPage)
@@ -50,12 +114,19 @@ export function ProductsPage() {
 
   return (
     <section className="space-y-6">
-      <header className="space-y-1">
-        <h2 className="text-2xl font-bold text-slate-900">Produtos</h2>
-        <p className="text-sm text-slate-600">
-          Gerencie seus ativos físicos e inventário digital em todos os canais.
-        </p>
-      </header>
+      <PageHeaderWithActions
+        breadcrumbParent="Catálogo"
+        breadcrumbCurrent="Inventário"
+        title="Listagem de produtos"
+        description="Gerencie seus ativos físicos e inventário digital em todos os canais."
+      />
+
+      {!errorMessage && (
+        <StatsOverviewEditorialCards
+          stats={overviewStats ?? EMPTY_OVERVIEW}
+          isLoading={isLoading || overviewLoading || overviewStats === null}
+        />
+      )}
 
       {isLoading && (
         <div className="overflow-hidden rounded-xl border border-[#c3c6d7]/5 bg-white shadow-[0_1px_3.5px_rgba(0,0,0,0.05)]">

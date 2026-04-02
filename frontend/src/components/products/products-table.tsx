@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react'
+import { LOW_STOCK_THRESHOLD } from '../../constants/inventory'
 import type { Metadata, Product } from '../../types/product'
-
-const LOW_STOCK_THRESHOLD = 10
 
 const CATEGORY_BADGE: Record<string, { bg: string; text: string }> = {
   Electronics: { bg: 'bg-[#dbe1ff]', text: 'text-[#003ea8]' },

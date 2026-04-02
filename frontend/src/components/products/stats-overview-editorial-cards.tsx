@@ -1,14 +1,9 @@
 import { AlertTriangle, ClipboardList, Wallet } from 'lucide-react'
 
-/**
- * Stats Overview (Editorial Cards) — tokens do Pencil (areco-frontend.pen, nó `shlfQ`).
- * Cards: Total de SKUs | Itens com estoque baixo | Valor do inventário
- */
 export type EditorialStatsOverview = {
   totalSkus: number
   lowStockCount: number
   inventoryValue: number
-  /** Ex.: "+12% no mês" — exibido só se informado (sem dado da API, omitir). */
   monthlyGrowthLabel?: string
 }
 
@@ -39,7 +34,6 @@ export function StatsOverviewEditorialCards({
       className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
       aria-label="Visão geral do catálogo"
     >
-      {/* Card 1 — Total de SKUs */}
       <article className="flex min-h-[158px] flex-col rounded-xl border border-[#c3c6d7]/5 bg-white p-[25px] shadow-[0_1px_3.5px_rgba(0,0,0,0.05)]">
         <div className="flex items-start justify-between gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#dbe1ff]">
@@ -67,7 +61,6 @@ export function StatsOverviewEditorialCards({
         </p>
       </article>
 
-      {/* Card 2 — Estoque baixo */}
       <article className="flex min-h-[158px] flex-col rounded-xl border border-[#c3c6d7]/5 bg-white p-[25px] shadow-[0_1px_3.5px_rgba(0,0,0,0.05)]">
         <div className="flex items-start justify-between gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#ffdbcd]">
@@ -93,7 +86,6 @@ export function StatsOverviewEditorialCards({
         </p>
       </article>
 
-      {/* Card 3 — Valor do inventário */}
       <article className="flex min-h-[158px] flex-col rounded-xl border border-[#c3c6d7]/5 bg-white p-[25px] shadow-[0_1px_3.5px_rgba(0,0,0,0.05)]">
         <div className="flex items-start justify-between gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#dbe1ff]">
