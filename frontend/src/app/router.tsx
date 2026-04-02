@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { AppLayout } from '../layouts/app-layout'
 import { ProductsPage } from '../pages/products/products-page'
 import { ProductDetailsPage } from '../pages/products/product-details-page'
+import { NewProductPage } from '../pages/products/new-product-page'
 
 export const router = createBrowserRouter([
   {
@@ -9,6 +10,7 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <ProductsPage /> },
+      { path: 'products/new', element: <NewProductPage /> },
       { path: 'products/:id', element: <ProductDetailsPage /> },
     ],
   },
