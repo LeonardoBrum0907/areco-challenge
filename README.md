@@ -45,9 +45,13 @@ docker compose down -v
 
 Tenho pouco conhecimento em C#, desenvolvi apenas projetos simples na faculdade, então decidi fazer primeiramente a API com Node/Express para ter mais controle e atender os requisitos do desafio e depois migrar para a API com C# e ASP .NET.
 
-No Frontend, decidi utilizar Vite/React com Typescript e Tailwind. Fiz um design simples para ser mais ágil e não focar muito na UI. Como tenho mais dificuldade no Backend, me concentrei mais nele para ter um resultado melhor.
+No Frontend, decidi utilizar Vite/React com Typescript e Tailwind. Fiz um design simples para ser mais ágil e não focar muito na UI. Implementei adicionalmente uma página de dashboard com algumas métricas e um histórico de atividades de estoque.
 
-Utilizei IA principalmente para me ajudar a recriar a API que foi feita inicialmente com Node/Express, para C# e ASP .NET.
+Como tenho mais dificuldade no Backend, me concentrei mais nele para ter um resultado melhor.
+
+Utilizei IA principalmente para me ajudar a recriar a API que foi feita inicialmente com Node/Express, para ASP .NET.
+
+Deixei o código da API com Node/Express com o nome de `node-api` para referência, mas a aplicação final está utilizando a API com ASP .NET com o nome de `dotnet-api`.
 
 ## O que foi implementado no desafio técnico
 

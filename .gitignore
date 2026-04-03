@@ -1,7 +1,6 @@
-/node-api
-/node_modules
-/dist
-/build
+**/node_modules
+**/dist
+**/build
 /docs
 /.cursor
 **/bin/
