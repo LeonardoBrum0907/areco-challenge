@@ -7,6 +7,7 @@ using ProductsApi.Application.Contracts.Services;
 using ProductsApi.Application.Services;
 using ProductsApi.Infrastructure;
 using ProductsApi.Infrastructure.Configuration;
+using ProductsApi.Infrastructure.Data;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
@@ -48,6 +49,9 @@ builder.Services.AddCors(options => {
 builder.Services.AddControllers();
 
 var app = builder.Build();
+
+var startupLogger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
+await DbInitializer.InitializeAsync(app.Services, startupLogger);
 
 app.UseCors();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
