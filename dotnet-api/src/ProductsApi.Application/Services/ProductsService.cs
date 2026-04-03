@@ -11,7 +11,6 @@ namespace ProductsApi.Application.Services;
 public class ProductsService : IProductsService {
    private readonly IProductsRepository _repository;
 
-   // Chaves devem coincidir com NormalizeCategory (sempre minúsculas).
    private static readonly Dictionary<string, decimal> CategoryMinimumPrice = new() {
       { "electronics", 100 },
       { "clothing", 50 },

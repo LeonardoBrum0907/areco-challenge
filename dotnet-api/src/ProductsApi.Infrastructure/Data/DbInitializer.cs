@@ -22,7 +22,7 @@ public static class DbInitializer {
          new() {
             Name = "Notebook Pro 14",
             Sku = "ARECO-NB-14",
-            Category = "electronics",
+            Category = "Electronics",
             Description = "Notebook para produtividade e desenvolvimento.",
             Price = 5499.90m,
             Stock = 12,
@@ -32,7 +32,7 @@ public static class DbInitializer {
          new() {
             Name = "Headset Studio ANC",
             Sku = "ARECO-HS-ANC",
-            Category = "electronics",
+            Category = "Electronics",
             Description = "Headset com cancelamento de ruido para foco.",
             Price = 899.90m,
             Stock = 28,
@@ -42,7 +42,7 @@ public static class DbInitializer {
          new() {
             Name = "Camiseta Tech DryFit",
             Sku = "ARECO-TS-DF",
-            Category = "clothing",
+            Category = "Clothing",
             Description = "Camiseta leve para uso casual e trabalho remoto.",
             Price = 89.90m,
             Stock = 60,
@@ -52,7 +52,7 @@ public static class DbInitializer {
          new() {
             Name = "Livro Arquitetura Limpa",
             Sku = "ARECO-BK-CLEAN",
-            Category = "books",
+            Category = "Books",
             Description = "Guia de boas praticas de design de software.",
             Price = 79.90m,
             Stock = 35,
@@ -62,7 +62,7 @@ public static class DbInitializer {
          new() {
             Name = "Kit Blocos Criativos",
             Sku = "ARECO-TY-BLOCKS",
-            Category = "toys",
+            Category = "Toys",
             Description = "Kit educativo para criatividade e logica.",
             Price = 49.90m,
             Stock = 22,
@@ -72,7 +72,7 @@ public static class DbInitializer {
          new() {
             Name = "Suporte Ergonomico para Laptop",
             Sku = "ARECO-OT-STAND",
-            Category = "other",
+            Category = "Other",
             Description = "Suporte ajustavel em aluminio para melhor postura.",
             Price = 129.90m,
             Stock = 18,
@@ -82,7 +82,7 @@ public static class DbInitializer {
          new() {
             Name = "Mouse Sem Fio Precision",
             Sku = "ARECO-MS-WL01",
-            Category = "electronics",
+            Category = "Electronics",
             Description = "Mouse sem fio com alta precisão e bateria recarregável.",
             Price = 159.90m,
             Stock = 38,
@@ -92,7 +92,7 @@ public static class DbInitializer {
          new() {
             Name = "Teclado Mecânico RGB",
             Sku = "ARECO-KB-RGB",
-            Category = "electronics",
+            Category = "Electronics",
             Description = "Teclado mecânico com retroiluminação RGB personalizável.",
             Price = 349.90m,
             Stock = 24,
@@ -102,7 +102,7 @@ public static class DbInitializer {
          new() {
             Name = "Monitor UltraWide 29”",
             Sku = "ARECO-MN-UW29",
-            Category = "electronics",
+            Category = "Electronics",
             Description = "Monitor UltraWide para produtividade máxima.",
             Price = 1399.90m,
             Stock = 10,
@@ -112,7 +112,7 @@ public static class DbInitializer {
          new() {
             Name = "Copo Térmico 500ml",
             Sku = "ARECO-CP-TERM",
-            Category = "other",
+            Category = "Other",
             Description = "Copo térmico para café ou água gelada durante o trabalho.",
             Price = 64.90m,
             Stock = 50,
@@ -122,7 +122,7 @@ public static class DbInitializer {
          new() {
             Name = "Caderno Pontilhado Pro",
             Sku = "ARECO-NB-BULLET",
-            Category = "other",
+            Category = "Other",
             Description = "Caderno para bullet journal e organização de tarefas.",
             Price = 32.90m,
             Stock = 40,
@@ -132,7 +132,7 @@ public static class DbInitializer {
          new() {
             Name = "Cadeira Ergonômica",
             Sku = "ARECO-CH-AIR",
-            Category = "other",
+            Category = "Other",
             Description = "Cadeira confortável com ajustes completos para home office.",
             Price = 869.90m,
             Stock = 9,
@@ -142,7 +142,7 @@ public static class DbInitializer {
          new() {
             Name = "Livro Clean Code",
             Sku = "ARECO-BK-CCODE",
-            Category = "books",
+            Category = "Books",
             Description = "Referência em boas práticas de programação.",
             Price = 99.90m,
             Stock = 22,
@@ -152,7 +152,7 @@ public static class DbInitializer {
          new() {
             Name = "Jogo de Lápis de Cor Premium",
             Sku = "ARECO-ART-CORES",
-            Category = "toys",
+            Category = "Toys",
             Description = "Conjunto com 36 cores para estimular a criatividade.",
             Price = 37.90m,
             Stock = 55,
@@ -162,7 +162,7 @@ public static class DbInitializer {
          new() {
             Name = "Jaqueta Corta-Vento",
             Sku = "ARECO-JQ-WIND",
-            Category = "clothing",
+            Category = "Clothing",
             Description = "Jaqueta leve, perfeita para sair em dias frios ou chuvosos.",
             Price = 219.90m,
             Stock = 30,
@@ -172,7 +172,7 @@ public static class DbInitializer {
          new() {
             Name = "Livro Domain-Driven Design",
             Sku = "ARECO-BK-DDD",
-            Category = "books",
+            Category = "Books",
             Description = "Estratégias para implementar DDD no desenvolvimento de software.",
             Price = 119.00m,
             Stock = 17,
@@ -182,7 +182,7 @@ public static class DbInitializer {
          new() {
             Name = "Boneco Colecionável Robô",
             Sku = "ARECO-TY-ROBO",
-            Category = "toys",
+            Category = "Toys",
             Description = "Boneco articulável inspirado em robô, ideal para colecionadores.",
             Price = 74.90m,
             Stock = 12,
@@ -192,7 +192,7 @@ public static class DbInitializer {
          new() {
             Name = "Tênis Esportivo Confort",
             Sku = "ARECO-SH-CONFORT",
-            Category = "clothing",
+            Category = "Clothing",
             Description = "Tênis leve e confortável para uso diário.",
             Price = 259.90m,
             Stock = 23,
@@ -202,7 +202,7 @@ public static class DbInitializer {
          new() {
             Name = "Suporte Articulado para Monitor",
             Sku = "ARECO-OT-ARM",
-            Category = "other",
+            Category = "Other",
             Description = "Facilita o ajuste de posição do monitor para melhor ergonomia.",
             Price = 199.90m,
             Stock = 15,
@@ -212,7 +212,7 @@ public static class DbInitializer {
          new() {
             Name = "Cubo Mágico Profissional",
             Sku = "ARECO-TY-CUBO",
-            Category = "toys",
+            Category = "Toys",
             Description = "Cubo mágico de alta rotação para competições e diversão.",
             Price = 59.90m,
             Stock = 31,
@@ -222,7 +222,7 @@ public static class DbInitializer {
          new() {
             Name = "Calça Jogger Minimal",
             Sku = "ARECO-CL-JOGGER",
-            Category = "clothing",
+            Category = "Clothing",
             Description = "Calça confortável para trabalhar em casa ou no escritório.",
             Price = 119.90m,
             Stock = 47,
@@ -232,7 +232,7 @@ public static class DbInitializer {
          new() {
             Name = "Agenda Planner 2024",
             Sku = "ARECO-OT-PLANNER",
-            Category = "other",
+            Category = "Other",
             Description = "Agenda prática para organizar compromissos e metas do ano.",
             Price = 41.90m,
             Stock = 53,
