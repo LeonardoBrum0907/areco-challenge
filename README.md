@@ -47,7 +47,9 @@ Tenho pouco conhecimento em C#, desenvolvi apenas projetos simples na faculdade,
 
 No Frontend, decidi utilizar Vite/React com Typescript e Tailwind. Fiz um design simples para ser mais ágil e não focar muito na UI. Como tenho mais dificuldade no Backend, me concentrei mais nele para ter um resultado melhor.
 
-Utilizei IA principalmente para me ajudar a recriar a API que foi feita inicialmente com Node/Express, para C# e ASP .NET.
+Utilizei IA principalmente para me ajudar a recriar a API que foi feita inicialmente com Node/Express, para ASP .NET.
+
+Deixei o código da API com Node/Express com o nome de `node-api` para referência, mas a aplicação final está utilizando a API com ASP .NET com o nome de `dotnet-api`.
 
 ## O que foi implementado no desafio técnico
 
